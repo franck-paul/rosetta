@@ -5,7 +5,10 @@
 [![Issues](https://img.shields.io/github/issues/franck-paul/rosetta)](https://github.com/franck-paul/rosetta/issues)
 [![License](https://img.shields.io/github/license/franck-paul/rosetta)](https://github.com/franck-paul/rosetta/blob/main/LICENSE)
 
+## Présentation
+
 Gestion des traductions de billets et de pages.
+
 Lire également l'article de blog : [Plugin-Rosetta-07-pour-Dotclear](https://open-time.net/post/2017/12/07/Plugin-Rosetta-07-pour-Dotclear).
 
 ## Principe
@@ -19,7 +22,7 @@ Lire également l'article de blog : [Plugin-Rosetta-07-pour-Dotclear](https://op
      -> Si une correspondance existe dans la langue demandée :
         -> redirige vers la nouvelle URL
 
-- S'il n'y a pas de paramètre lang=nn dans l'URL, et qu'on sert un billet ou une page, on cherche une correspondance avec le accept-language du browser. Cette fonction est à activer explicitement dans les options du plugin.
+- Si l’URL ne contient pas de paramètre `lang=nn` et affiche un billet ou une page, le plugin recherche une langue correspondante dans l’en-tête `Accept-Language` du navigateur. Cette fonction doit être activée dans les options du plugin.
 
 - Widget avec la liste des traductions disponibles pour le billet/la page courant(e)
 
@@ -36,10 +39,10 @@ Nota : dans les popup de sélection de billet ou de page, une seule colonne est 
 
 ## Table des correspondances (rosetta)
 
-- src_id (integer) -> post/page id
-- src_lang (string) -> src lang
-- dst_id (integer) -> cf src
-- dst_lang (string) -> dst lang
+- `src_id` (entier) → identifiant du billet ou de la page source.
+- `src_lang` (chaîne) → langue de la source.
+- `dst_id` (entier) → identifiant du billet ou de la page traduite.
+- `dst_lang` (chaîne) → langue de la traduction.
 
 ## Composants publics
 
