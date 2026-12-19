@@ -18,9 +18,9 @@ if (isset($this) && is_object($this) && method_exists($this, 'registerModule') &
         'Rosetta',
         'Manage post/page translations',
         'Franck Paul',
-        '10.0',
+        '10.1',
         [
-            'date'     => '2026-11-08T10:20:36+0100',
+            'date'     => '2026-12-19T10:47:07+0100',
             'requires' => [
                 ['core', '2.40'],
                 ['TemplateHelper'],
