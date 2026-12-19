@@ -11,6 +11,7 @@
  * @copyright Franck Paul contact@open-time.net
  * @copyright GPL-2.0 https://www.gnu.org/licenses/gpl-2.0.html
  */
+
 declare(strict_types=1);
 
 namespace Dotclear\Plugin\rosetta;
@@ -97,7 +98,7 @@ class Manage
 
         $tab = empty($_REQUEST['tab']) ? '' : $_REQUEST['tab'];
 
-        $head = App::backend()->page()->jsPageTabs($tab);
+        $head = App::backend()->page()->jsPageTabs($tab) . App::backend()->page()->jsConfirmClose('form_settings');
 
         App::backend()->page()->openModule(My::name(), $head);
 
@@ -125,12 +126,12 @@ class Manage
                         (new Para())
                             ->class('form-buttons')
                             ->items([
-                                ... My::hiddenFields(['tab' => 'posts']),
+                                ...My::hiddenFields(['tab' => 'posts']),
                                 (new Submit('form_posts_submit', __('Save'))),
                             ]),
                     ]),
             ])
-        ->render();
+            ->render();
 
         // 2. Pages translations
         if (App::plugins()->moduleExists('pages')) {
@@ -146,12 +147,12 @@ class Manage
                             (new Para())
                                 ->class('form-buttons')
                                 ->items([
-                                    ... My::hiddenFields(['tab' => 'pages']),
+                                    ...My::hiddenFields(['tab' => 'pages']),
                                     (new Submit('form_pages_submit', __('Save'))),
                                 ]),
                         ]),
                 ])
-            ->render();
+                ->render();
         }
 
         if (App::auth()->check(App::auth()->makePermissions([
@@ -162,7 +163,7 @@ class Manage
                 ->class('multi-part')
                 ->title(__('Settings'))
                 ->items([
-                    (new Form('form_posts'))
+                    (new Form('form_settings'))
                         ->method('post')
                         ->action(App::backend()->getPageURL())
                         ->fields([
@@ -189,7 +190,7 @@ class Manage
                             (new Para())
                                 ->class('form-buttons')
                                 ->items([
-                                    ... My::hiddenFields([
+                                    ...My::hiddenFields([
                                         'tab'           => 'settings',
                                         'save_settings' => '1',
                                     ]),
@@ -197,7 +198,7 @@ class Manage
                                 ]),
                         ]),
                 ])
-            ->render();
+                ->render();
         }
 
         App::backend()->page()->closeModule();
