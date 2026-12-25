@@ -164,6 +164,6 @@ class FrontendHelper
 
         App::lexical()->lexicalKeySort($table, App::lexical()::PUBLIC_LOCALE);
 
-        return $table;  // @phpstan-ignore return.type (lexicalKeySort will not change type of values in array)
+        return $table;
     }
 }
